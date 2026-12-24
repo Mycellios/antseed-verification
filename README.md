@@ -32,6 +32,8 @@ curl -fsS http://127.0.0.1:8377/v1/chat/completions \
 
 ## Make a multilingual voice clip with Kitten
 
+At $0.30 per million input tokens, 100 Kitten input tokens cost $0.00003 before network fees. There is no output token charge.
+
 Listen to [English](https://raw.githubusercontent.com/Mycellios/mycellios/main/assets/readme/kitten/en.wav), [Spanish](https://raw.githubusercontent.com/Mycellios/mycellios/main/assets/readme/kitten/es.wav) or [Japanese](https://raw.githubusercontent.com/Mycellios/mycellios/main/assets/readme/kitten/ja.wav) samples before spending anything. For the paid example, use a fresh directory with curl and Python 3. Keep the text under 300 characters. Change the language prefix and the text together.
 
 ```sh
