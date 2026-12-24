@@ -2,19 +2,23 @@
 
 Use **Muse Glimmer 1.5** to review a public code change or **Kitten TTS 2 Mini** to turn a short message into a WAV file in one of 16 languages. Both examples select Mycellios directly. [Check the seller on Antscan](https://antscan.co/account/0x5bebb66821636713c01d59c74b59370f7c9ea1c9) · [Mycellios on GitHub](https://github.com/Mycellios/mycellios)
 
+[Review code](#review-a-change-with-muse) · [Create a voice clip](#make-a-multilingual-voice-clip-with-kitten) · [Try Spanish speech for free](#free-access-and-staking)
+
 ## Check availability and cost
 
 Use your local [AntSeed buyer](https://antseed.com/docs/api/routing/) with a spending limit. The following catalog requests do not run inference. Look for the exact peer and check its health, capabilities and current price. If the peer is absent or unhealthy, stop. A pinned request cannot fall back to a different seller.
 
 ```sh
 peer=5bebb66821636713c01d59c74b59370f7c9ea1c9
-for model in muse-glimmer-1.5 kitten-tts-2-mini; do
+for model in muse-glimmer-1.5 kitten-tts-2-mini mycellios-kokoro-free mycellios-kokoro-es; do
   curl -fsS "http://127.0.0.1:8377/v1/models/$model" |
     jq --arg peer "$peer" '.peers[] | select(.peerId == $peer) | {serviceId, health, inputUsdPerMillion, outputUsdPerMillion, capabilities}'
 done
 ```
 
-Each example below sends **one paid request**. Use public data only. Muse runs on rented hardware in China. Mycellios retains responses for settlement and replay.
+To reuse the same seller in an OpenAI-compatible client, set the base URL to `http://127.0.0.1:8377/v1` and copy the entire `peerId@model` value from the example. Keep your buyer’s spending and security settings in place. If a request fails, check availability and your receipt history before resubmitting.
+
+Each Muse or Kitten example below sends **one paid request**. Use public data only. Muse runs on rented hardware in China. Mycellios retains responses for settlement and replay.
 
 ## Review a change with Muse
 
@@ -61,6 +65,10 @@ PY
 Supported prefixes are `en`, `de`, `es`, `it`, `pt`, `ru`, `hi`, `fr`, `da`, `fi`, `ja`, `ko`, `nl`, `sv`, `sw` and `tr`.
 
 ## Free access and staking
+
+[Try a Spanish WAV with Kokoro Free](https://github.com/Mycellios/mycellios/blob/main/docs/DEVELOPMENT.md#try-spanish-speech-through-antseed) before deciding whether to pay. The free example never switches to a paid service. For more clips with the same voice, check the price and explicitly select `5bebb66821636713c01d59c74b59370f7c9ea1c9@mycellios-kokoro-es`.
+
+The base allowance is **2 requests per buyer address and 6 per IP** in a rolling 24-hour window. The Mycellios pool offers 4 requests at 52 active power and 10 at 520. Buyers sharing one stake share its quota. Power falls as the remaining lock gets shorter. [How AntSeed calculates the allowance](https://antseed.com/docs/staked-free-tier/).
 
 Paid calls do not require staking. Free offers can change independently. Check the [live allowance](https://antscan.co/api/free-tier?seller=0x5bebb66821636713c01d59c74b59370f7c9ea1c9) and the current catalog before considering a stake. A stake does not guarantee service availability.
 
